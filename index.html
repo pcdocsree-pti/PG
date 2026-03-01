@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home – Hostel & Hostel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--brand:#2c5f8a;--brand-dark:#1b3f5e;--accent:#e8a020;--light-bg:#f8f9fa;}
+    body{font-family:'Nunito',sans-serif;color:#222;background:#fff;}
+    h1,h2,h3,h4,h5{font-family:'Merriweather',serif;}
+
+    /* NAV */
+    .navbar{background:#fff;border-bottom:1px solid #e5e5e5;}
+    .navbar-brand{font-family:'Merriweather',serif;font-size:1.2rem;color:var(--brand)!important;font-weight:900;}
+    .nav-link{color:#444!important;font-weight:600;font-size:0.9rem;}
+    .nav-link:hover,.nav-link.active{color:var(--brand)!important;}
+    .btn-book{background:var(--brand);color:#fff!important;border-radius:4px;padding:7px 20px!important;font-weight:700;font-size:0.88rem;}
+    .btn-book:hover{background:var(--brand-dark)!important;}
+
+    /* HERO */
+    .hero{background:linear-gradient(135deg,var(--brand-dark) 0%,var(--brand) 55%,#3a7abf 100%);padding:90px 0 70px;color:#fff;overflow:hidden;position:relative;}
+    .hero-badge{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:0.73rem;letter-spacing:1.5px;padding:5px 14px;border-radius:20px;display:inline-block;margin-bottom:16px;text-transform:uppercase;}
+    .hero h1{font-size:clamp(2rem,5vw,3rem);line-height:1.2;margin-bottom:14px;}
+    .hero h1 span{color:var(--accent);}
+    .hero p{font-size:0.97rem;opacity:.85;max-width:480px;line-height:1.8;margin-bottom:26px;}
+    .btn-accent{background:var(--accent);color:#fff!important;border:none;padding:11px 28px;font-weight:700;border-radius:4px;font-family:'Nunito',sans-serif;text-decoration:none;display:inline-block;}
+    .btn-accent:hover{background:#cc8c10;}
+    .btn-hero-out{border:2px solid rgba(255,255,255,0.45);color:#fff!important;background:transparent;padding:10px 26px;font-weight:600;border-radius:4px;font-family:'Nunito',sans-serif;text-decoration:none;display:inline-block;}
+    .btn-hero-out:hover{background:rgba(255,255,255,0.1);}
+    .hero-stats{margin-top:44px;display:flex;gap:36px;flex-wrap:wrap;}
+    .hero-stat .num{font-family:'Merriweather',serif;font-size:1.8rem;font-weight:900;color:var(--accent);}
+    .hero-stat .lbl{font-size:0.75rem;opacity:.7;text-transform:uppercase;letter-spacing:1px;}
+    /* transparent SVG illustration */
+    .hero-img-wrap{display:flex;align-items:center;justify-content:center;}
+    .hero-svg{width:100%;max-width:420px;opacity:0.18;filter:brightness(10);}
+
+    /* SECTIONS */
+    .sec-label{font-size:.73rem;letter-spacing:2px;text-transform:uppercase;color:var(--brand);font-weight:700;margin-bottom:6px;}
+    .sec-title{font-size:clamp(1.4rem,3vw,2rem);margin-bottom:10px;}
+    .sec-divider{width:46px;height:3px;background:var(--accent);border-radius:2px;}
+
+    /* CARDS */
+    .feat-card{border:1px solid #e8e8e8;border-radius:10px;padding:26px 20px;text-align:center;height:100%;transition:box-shadow .2s,transform .2s;background:#fff;}
+    .feat-card:hover{box-shadow:0 8px 28px rgba(44,95,138,.12);transform:translateY(-4px);}
+    .feat-card .icon{font-size:2rem;color:var(--brand);margin-bottom:10px;}
+    .feat-card h5{font-size:.93rem;margin-bottom:6px;}
+    .feat-card p{font-size:.8rem;color:#666;line-height:1.6;margin:0;}
+
+    footer{background:#111;color:rgba(255,255,255,.5);padding:26px 0;font-size:.85rem;}
+    footer strong{color:#fff;}
+    footer a{color:rgba(255,255,255,.5);text-decoration:none;}
+    footer a:hover{color:var(--accent);}
+
+    @media(max-width:991px){.hero-img-wrap{display:none;}}
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Hostel &amp; Hostel</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 gap-2 mt-3 mt-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="Amenities.html">Amenities</a></li>
+                <li class="nav-item"><a class="nav-link" href="food_menu.html">Food Menu</a></li>
+        <li class="nav-item ms-lg-2"><a class="nav-link btn-book" href="room.html">Book a Room</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <div class="hero-badge">Est. 2018 &nbsp;•&nbsp; Trusted by 200+ Residents</div>
+        <h1>Your Home <span>Away</span><br>From Home</h1>
+        <p>Safe, clean, and fully equipped hostel for students and working professionals. Everything you need — under one roof.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="room.html" class="btn-accent">Book a Room</a>
+          <a href="Amenities.html" class="btn-hero-out">See Amenities</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="num">200+</div><div class="lbl">Residents</div></div>
+          <div class="hero-stat"><div class="num">9+</div><div class="lbl">Amenities</div></div>
+          <div class="hero-stat"><div class="num">24/7</div><div class="lbl">Security</div></div>
+          <div class="hero-stat"><div class="num">5★</div><div class="lbl">Cleanliness</div></div>
+        </div>
+      </div>
+      <!-- TRANSPARENT HERO IMAGE -->
+      <div class="col-lg-5 hero-img-wrap">
+        <svg class="hero-svg" viewBox="0 0 400 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Building body -->
+          <rect x="60" y="120" width="280" height="280" rx="8" fill="white"/>
+          <!-- Roof -->
+          <polygon points="40,120 200,30 360,120" fill="white"/>
+          <!-- Door -->
+          <rect x="165" y="310" width="70" height="90" rx="4" fill="white" opacity="0.4"/>
+          <circle cx="225" cy="358" r="5" fill="white" opacity="0.6"/>
+          <!-- Windows row 1 -->
+          <rect x="90" y="160" width="55" height="50" rx="4" fill="white" opacity="0.35"/>
+          <rect x="173" y="160" width="55" height="50" rx="4" fill="white" opacity="0.35"/>
+          <rect x="256" y="160" width="55" height="50" rx="4" fill="white" opacity="0.35"/>
+          <!-- Windows row 2 -->
+          <rect x="90" y="235" width="55" height="50" rx="4" fill="white" opacity="0.35"/>
+          <rect x="173" y="235" width="55" height="50" rx="4" fill="white" opacity="0.35"/>
+          <rect x="256" y="235" width="55" height="50" rx="4" fill="white" opacity="0.35"/>
+          <!-- Balcony lines -->
+          <rect x="60" y="310" width="280" height="4" rx="2" fill="white" opacity="0.2"/>
+          <rect x="60" y="235" width="280" height="4" rx="2" fill="white" opacity="0.2"/>
+          <!-- Flag -->
+          <line x1="200" y1="30" x2="200" y2="0" stroke="white" stroke-width="3" opacity="0.6"/>
+          <polygon points="200,0 230,10 200,20" fill="white" opacity="0.6"/>
+          <!-- Ground -->
+          <rect x="20" y="398" width="360" height="8" rx="4" fill="white" opacity="0.15"/>
+          <!-- Trees -->
+          <rect x="30" y="340" width="12" height="60" rx="3" fill="white" opacity="0.2"/>
+          <ellipse cx="36" cy="330" rx="22" ry="26" fill="white" opacity="0.2"/>
+          <rect x="358" y="340" width="12" height="60" rx="3" fill="white" opacity="0.2"/>
+          <ellipse cx="364" cy="330" rx="22" ry="26" fill="white" opacity="0.2"/>
+          <!-- Stars/dots decoration -->
+          <circle cx="340" cy="55" r="4" fill="white" opacity="0.3"/>
+          <circle cx="355" cy="75" r="2.5" fill="white" opacity="0.25"/>
+          <circle cx="325" cy="80" r="3" fill="white" opacity="0.2"/>
+          <circle cx="65" cy="65" r="3.5" fill="white" opacity="0.25"/>
+          <circle cx="50" cy="88" r="2" fill="white" opacity="0.2"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US QUICK CARDS -->
+<section class="py-5" style="background:var(--light-bg);">
+  <div class="container">
+    <div class="text-center mb-4">
+      <div class="sec-label">Quick Overview</div>
+      <h2 class="sec-title">Why Stay With Us?</h2>
+      <div class="sec-divider mx-auto mb-3"></div>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-3">
+        <div class="feat-card">
+          <div class="icon"><i class="bi bi-cup-hot"></i></div>
+          <h5>3 Meals Daily</h5>
+          <p>Hot food three times a day, every day.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="feat-card">
+          <div class="icon"><i class="bi bi-shield-check"></i></div>
+          <h5>24/7 Security</h5>
+          <p>Guards + CCTV round the clock.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="feat-card">
+          <div class="icon"><i class="bi bi-wifi"></i></div>
+          <h5>High-Speed WiFi</h5>
+          <p>Fast internet on all floors.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="feat-card">
+          <div class="icon"><i class="bi bi-lightning-charge"></i></div>
+          <h5>UPS Backup</h5>
+          <p>Zero power disruptions, always on.</p>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-4">
+      <a href="Amenities.html" class="btn btn-outline-primary px-4" style="font-family:'Nunito',sans-serif;font-weight:700;">View All Amenities →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ROOM TYPES PREVIEW -->
+<section class="py-5 bg-white">
+  <div class="container">
+    <div class="text-center mb-4">
+      <div class="sec-label">Accommodation</div>
+      <h2 class="sec-title">Room Options</h2>
+      <div class="sec-divider mx-auto mb-3"></div>
+      <p class="text-muted" style="font-size:.92rem;max-width:460px;margin:0 auto;">Choose the sharing option that fits your budget and preference.</p>
+    </div>
+    <div class="row g-3 justify-content-center">
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="room.html" style="text-decoration:none;">
+          <div class="feat-card">
+            <div class="icon"><i class="bi bi-person"></i></div>
+            <h5>2 Sharing</h5>
+            <p style="color:var(--accent);font-weight:700;margin-top:4px;">₹5,000/mo</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="room.html" style="text-decoration:none;">
+          <div class="feat-card">
+            <div class="icon"><i class="bi bi-people"></i></div>
+            <h5>3 Sharing</h5>
+            <p style="color:var(--accent);font-weight:700;margin-top:4px;">₹4,500/mo</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="room.html" style="text-decoration:none;">
+          <div class="feat-card">
+            <div class="icon"><i class="bi bi-people-fill"></i></div>
+            <h5>4 Sharing</h5>
+            <p style="color:var(--accent);font-weight:700;margin-top:4px;">₹4,000/mo</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="room.html" style="text-decoration:none;">
+          <div class="feat-card">
+            <div class="icon"><i class="bi bi-grid"></i></div>
+            <h5>5 Sharing</h5>
+            <p style="color:var(--accent);font-weight:700;margin-top:4px;">₹3,500/mo</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="room.html" style="text-decoration:none;">
+          <div class="feat-card">
+            <div class="icon"><i class="bi bi-house"></i></div>
+            <h5>6 Sharing</h5>
+            <p style="color:var(--accent);font-weight:700;margin-top:4px;">₹2,500/mo</p>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="text-center mt-4">
+      <a href="room.html" class="btn-accent px-5 py-3" style="border-radius:4px;">Book Your Room Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     AMENITIES SECTION
+══════════════════════════════════════════ -->
+<section id="amenities" class="py-5" style="background:var(--light-bg);">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="sec-label">What We Offer</div>
+      <h2 class="sec-title">Our Amenities</h2>
+      <div class="sec-divider mx-auto mb-3"></div>
+      <p class="text-muted" style="font-size:.92rem;max-width:480px;margin:0 auto;">Everything you need for a comfortable, worry-free stay is already included.</p>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="feat-card text-center">
+          <div class="icon"><i class="bi bi-droplet-half"></i></div>
+          <h5>Drinking Water</h5>
+          <p>Hot &amp; cold purified water available 24/7 on every floor.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="feat-card text-center">
+          <div class="icon"><i class="bi bi-tools"></i></div>
+          <h5>Daily Maintenance</h5>
+          <p>Staff visit daily to handle any repairs or issues quickly.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="feat-card text-center">
+          <div class="icon"><i class="bi bi-cup-hot"></i></div>
+          <h5>3 Times Hot Food</h5>
+          <p>Freshly cooked breakfast, lunch &amp; dinner every day.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="feat-card text-center">
+          <div class="icon"><i class="bi bi-display"></i></div>
+          <h5>Cable TV</h5>
+          <p>100+ channels in the common area TV room.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="feat-card text-center">
+          <div class="icon"><i class="bi bi-wifi"></i></div>
+          <h5>WiFi Internet</h5>
+          <p>High-speed broadband across all rooms and floors.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="feat-card text-center">
+          <div class="icon"><i class="bi bi-shield-check"></i></div>
+          <h5>Security Service</h5>
+          <p>Trained guards + full CCTV coverage 24/7.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="feat-card text-center">
+          <div class="icon"><i class="bi bi-car-front"></i></div>
+          <h5>Vehicle Parking</h5>
+          <p>Secure monitored parking for bikes and cars inside campus.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="feat-card text-center">
+          <div class="icon"><i class="bi bi-moisture"></i></div>
+          <h5>Washing Machine</h5>
+          <p>Fully automatic machines available on every floor.</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-3 mx-auto">
+        <div class="feat-card text-center">
+          <div class="icon"><i class="bi bi-lightning-charge"></i></div>
+          <h5>UPS Power Backup</h5>
+          <p>Zero downtime — power cuts will never disrupt you.</p>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-4">
+      <a href="Amenities.html" class="btn btn-outline-primary px-4" style="font-family:'Nunito',sans-serif;font-weight:700;">View Full Amenity Details →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     ABOUT US SECTION
+══════════════════════════════════════════ -->
+<section id="about" class="py-5 bg-white">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 d-none d-lg-flex justify-content-center">
+        <div style="background:linear-gradient(135deg,#dce9f5,#b8d4ee);border-radius:14px;height:360px;width:100%;display:flex;align-items:center;justify-content:center;font-size:5rem;">🏠</div>
+      </div>
+      <div class="col-lg-7">
+        <div class="sec-label">Who We Are</div>
+        <h2 class="sec-title">About Us</h2>
+        <div class="sec-divider mb-3"></div>
+        <p class="text-muted mb-3" style="font-size:.93rem;line-height:1.85;">
+          <strong>Hostel &amp; Hostel</strong> was founded in 2018 with a simple mission — to provide safe, clean, and affordable accommodation that truly feels like home. Over six years, we've grown into one of the most trusted names in the city, serving hundreds of happy residents.
+        </p>
+        <p class="text-muted mb-4" style="font-size:.93rem;line-height:1.85;">
+          We go beyond just providing a bed. We maintain a welcoming, disciplined, and community-focused environment backed by round-the-clock staff support, transparent pricing, and genuine care for every resident.
+        </p>
+        <ul class="list-unstyled" style="display:flex;flex-direction:column;gap:9px;">
+          <li style="font-size:.9rem;color:#444;"><i class="bi bi-check-circle-fill me-2" style="color:var(--brand);"></i>6+ years of trusted hostel management</li>
+          <li style="font-size:.9rem;color:#444;"><i class="bi bi-check-circle-fill me-2" style="color:var(--brand);"></i>In-house kitchen, maintenance &amp; security teams</li>
+          <li style="font-size:.9rem;color:#444;"><i class="bi bi-check-circle-fill me-2" style="color:var(--brand);"></i>Flexible rooms — 2 to 6 sharing options</li>
+          <li style="font-size:.9rem;color:#444;"><i class="bi bi-check-circle-fill me-2" style="color:var(--brand);"></i>Transparent pricing, zero hidden charges</li>
+          <li style="font-size:.9rem;color:#444;"><i class="bi bi-check-circle-fill me-2" style="color:var(--brand);"></i>Welcoming to students, interns &amp; professionals</li>
+        </ul>
+      </div>
+    </div>
+    <!-- Stats row -->
+    <div class="row g-3 mt-5 text-center">
+      <div class="col-6 col-md-3">
+        <div style="background:var(--light-bg);border-radius:10px;padding:24px 16px;">
+          <div style="font-family:'Merriweather',serif;font-size:2rem;font-weight:900;color:var(--brand);">200+</div>
+          <div style="font-size:.82rem;color:#666;margin-top:4px;">Happy Residents</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div style="background:var(--light-bg);border-radius:10px;padding:24px 16px;">
+          <div style="font-family:'Merriweather',serif;font-size:2rem;font-weight:900;color:var(--brand);">6+</div>
+          <div style="font-size:.82rem;color:#666;margin-top:4px;">Years of Service</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div style="background:var(--light-bg);border-radius:10px;padding:24px 16px;">
+          <div style="font-family:'Merriweather',serif;font-size:2rem;font-weight:900;color:var(--brand);">9+</div>
+          <div style="font-size:.82rem;color:#666;margin-top:4px;">Amenities</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div style="background:var(--light-bg);border-radius:10px;padding:24px 16px;">
+          <div style="font-family:'Merriweather',serif;font-size:2rem;font-weight:900;color:var(--brand);">24/7</div>
+          <div style="font-size:.82rem;color:#666;margin-top:4px;">Security &amp; Support</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     OUR UNIQUENESS SECTION
+══════════════════════════════════════════ -->
+<section id="unique" style="background:var(--brand-dark);padding:80px 0;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="sec-label" style="color:var(--accent);">Why Choose Us</div>
+      <h2 class="sec-title" style="color:#fff;">Our Uniqueness</h2>
+      <div class="sec-divider mx-auto mb-3" style="background:var(--accent);"></div>
+      <p style="color:rgba(255,255,255,.6);font-size:.92rem;max-width:460px;margin:0 auto;">What sets Hostel &amp; Hostel apart from the rest.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-4">
+        <div class="h-100" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:28px 22px;">
+          <div style="font-size:1.8rem;color:var(--accent);margin-bottom:12px;"><i class="bi bi-house-heart"></i></div>
+          <h5 style="color:#fff;font-size:.95rem;margin-bottom:8px;">Homely Atmosphere</h5>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.65;margin:0;">We nurture a community where every resident feels valued, safe, and at home — not just a tenant.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="h-100" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:28px 22px;">
+          <div style="font-size:1.8rem;color:var(--accent);margin-bottom:12px;"><i class="bi bi-cash-coin"></i></div>
+          <h5 style="color:#fff;font-size:.95rem;margin-bottom:8px;">No Hidden Costs</h5>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.65;margin:0;">The price you see is what you pay. All amenities included — no surprise charges, ever.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="h-100" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:28px 22px;">
+          <div style="font-size:1.8rem;color:var(--accent);margin-bottom:12px;"><i class="bi bi-people"></i></div>
+          <h5 style="color:#fff;font-size:.95rem;margin-bottom:8px;">Dedicated Staff</h5>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.65;margin:0;">From kitchen to security, our trained in-house team is committed to your daily comfort.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="h-100" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:28px 22px;">
+          <div style="font-size:1.8rem;color:var(--accent);margin-bottom:12px;"><i class="bi bi-broom"></i></div>
+          <h5 style="color:#fff;font-size:.95rem;margin-bottom:8px;">Spotless Cleanliness</h5>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.65;margin:0;">Rooms and common areas cleaned daily. Hygiene is our non-negotiable standard.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="h-100" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:28px 22px;">
+          <div style="font-size:1.8rem;color:var(--accent);margin-bottom:12px;"><i class="bi bi-clock-history"></i></div>
+          <h5 style="color:#fff;font-size:.95rem;margin-bottom:8px;">Flexible Check-In</h5>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.65;margin:0;">We accommodate different schedules and ensure a smooth, hassle-free move-in experience.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="h-100" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:28px 22px;">
+          <div style="font-size:1.8rem;color:var(--accent);margin-bottom:12px;"><i class="bi bi-telephone-inbound"></i></div>
+          <h5 style="color:#fff;font-size:.95rem;margin-bottom:8px;">Always Reachable</h5>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.65;margin:0;">Management is just a call away. Issues are acknowledged and resolved promptly — always.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     CONTACT US SECTION
+══════════════════════════════════════════ -->
+<section id="contact" class="py-5 bg-white">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="sec-label">Get In Touch</div>
+      <h2 class="sec-title">Contact Us</h2>
+      <div class="sec-divider mx-auto mb-3"></div>
+      <p class="text-muted" style="font-size:.92rem;max-width:460px;margin:0 auto;">Have questions or want to book a room? We're happy to help.</p>
+    </div>
+    <div class="row g-4">
+      <!-- Info -->
+      <div class="col-lg-4">
+        <div style="background:var(--light-bg);border-radius:10px;padding:32px 26px;height:100%;">
+          <h4 style="font-size:1.05rem;margin-bottom:22px;">Our Details</h4>
+          <div class="d-flex align-items-start gap-3 mb-4">
+            <div style="width:40px;height:40px;min-width:40px;background:var(--brand);color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;"><i class="bi bi-envelope"></i></div>
+            <div>
+              <div style="font-size:.73rem;text-transform:uppercase;letter-spacing:1px;color:#999;font-weight:700;margin-bottom:3px;">Email</div>
+              <a href="mailto:support@hostelandhostel.com" style="font-size:.88rem;color:#333;text-decoration:none;">support@hostelandhostel.com</a>
+            </div>
+          </div>
+          <div class="d-flex align-items-start gap-3 mb-4">
+            <div style="width:40px;height:40px;min-width:40px;background:var(--brand);color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;"><i class="bi bi-telephone"></i></div>
+            <div>
+              <div style="font-size:.73rem;text-transform:uppercase;letter-spacing:1px;color:#999;font-weight:700;margin-bottom:3px;">Phone</div>
+              <p style="font-size:.88rem;margin:0;color:#333;">+91 98765 43210</p>
+            </div>
+          </div>
+          <div class="d-flex align-items-start gap-3 mb-4">
+            <div style="width:40px;height:40px;min-width:40px;background:var(--brand);color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;"><i class="bi bi-geo-alt"></i></div>
+            <div>
+              <div style="font-size:.73rem;text-transform:uppercase;letter-spacing:1px;color:#999;font-weight:700;margin-bottom:3px;">Address</div>
+              <p style="font-size:.88rem;margin:0;color:#333;">123 Main Road, Near Bus Stand,<br>Your City – 600001</p>
+            </div>
+          </div>
+          <div class="d-flex align-items-start gap-3">
+            <div style="width:40px;height:40px;min-width:40px;background:var(--brand);color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;"><i class="bi bi-clock"></i></div>
+            <div>
+              <div style="font-size:.73rem;text-transform:uppercase;letter-spacing:1px;color:#999;font-weight:700;margin-bottom:3px;">Office Hours</div>
+              <p style="font-size:.88rem;margin:0;color:#333;">Mon – Sat: 9 AM – 7 PM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Form -->
+      <div class="col-lg-8">
+        <div style="background:#fff;border:1px solid #e5e5e5;border-radius:10px;padding:32px 26px;">
+          <h4 style="font-size:1.05rem;margin-bottom:22px;">Send Us a Message</h4>
+          <div id="homeContactForm">
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label fw-bold" style="font-size:.82rem;">Full Name</label>
+                <input type="text" class="form-control" id="hcname" placeholder="Your name"/>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label fw-bold" style="font-size:.82rem;">Phone Number</label>
+                <input type="tel" class="form-control" id="hcphone" placeholder="Your phone"/>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-bold" style="font-size:.82rem;">Email Address</label>
+                <input type="email" class="form-control" id="hcemail" placeholder="Your email"/>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-bold" style="font-size:.82rem;">Subject</label>
+                <select class="form-select" id="hcsubject">
+                  <option value="">-- Select Subject --</option>
+                  <option>Room Availability Enquiry</option>
+                  <option>Pricing &amp; Offers</option>
+                  <option>Visiting the Hostel</option>
+                  <option>General Question</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-bold" style="font-size:.82rem;">Message</label>
+                <textarea class="form-control" id="hcmsg" rows="4" placeholder="Write your message here..."></textarea>
+              </div>
+              <div class="col-12">
+                <button onclick="submitHomeContact()" style="background:var(--brand);color:#fff;font-weight:700;border:none;padding:12px;border-radius:5px;font-family:'Nunito',sans-serif;width:100%;font-size:.95rem;cursor:pointer;">
+                  Send Message &nbsp;<i class="bi bi-send"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div id="homeContactSuccess" style="display:none;text-align:center;padding:40px 20px;">
+            <div style="font-size:2.5rem;margin-bottom:12px;">✅</div>
+            <h5>Message Sent!</h5>
+            <p class="text-muted" style="font-size:.9rem;">Thank you! We'll reply within 24 hours at <strong>support@hostelandhostel.com</strong>.</p>
+            <button onclick="resetHomeContact()" class="btn btn-outline-secondary mt-2" style="font-family:'Nunito',sans-serif;font-size:.88rem;">Send Another Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row gy-2 align-items-center">
+      <div class="col-md-6">
+        <strong>Hostel &amp; Hostel</strong> · Comfort. Safety. Community.<br>
+        <span style="font-size:.78rem;">© 2026 Hostel &amp; Hostel. All rights reserved.</span>
+      </div>
+      <div class="col-md-6 d-flex flex-wrap gap-3 justify-content-md-end" style="font-size:.85rem;">
+        <a href="index.html">Home</a>
+        <a href="amenity.html">Amenities</a>
+        <a href="food_menu.html">Food Menu</a>
+        <a href="room.html">Select Room</a>
+        <a href="/cdn-cgi/l/email-protection#4a393f3a3a25383e0a2225393e2f262b242e2225393e2f2664292527"><span class="__cf_email__" data-cfemail="82f1f7f2f2edf0f6c2eaedf1f6e7eee3ece6eaedf1f6e7eeace1edef">[email&#160;protected]</span></a>
+      </di        <a href="mailto:support@hostelandhostel.com">support@hostelandhostel.com</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function submitHomeContact(){
+  const name=document.getElementById('hcname').value.trim();
+  const phone=document.getElementById('hcphone').value.trim();
+  const email=document.getElementById('hcemail').value.trim();
+  const msg=document.getElementById('hcmsg').value.trim();
+  if(!name){alert('Please enter your name.');return;}
+  if(!phone&&!email){alert('Please enter your phone or email.');return;}
+  if(!msg){alert('Please write a message.');return;}
+  document.getElementById('homeContactForm').style.display='none';
+  document.getElementById('homeContactSuccess').style.display='block';
+}
+function resetHomeContact(){
+  ['hcname','hcphone','hcemail','hcsubject','hcmsg'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('homeContactForm').style.display='block';
+  document.getElementById('homeContactSuccess').style.display='none';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Amenities – Hostel & Hostel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--brand:#2c5f8a;--brand-dark:#1b3f5e;--accent:#e8a020;--light-bg:#f8f9fa;}
+    body{font-family:'Nunito',sans-serif;color:#222;background:#fff;}
+    h1,h2,h3,h4,h5{font-family:'Merriweather',serif;}
+    .navbar{background:#fff;border-bottom:1px solid #e5e5e5;}
+    .navbar-brand{font-family:'Merriweather',serif;font-size:1.2rem;color:var(--brand)!important;font-weight:900;}
+    .nav-link{color:#444!important;font-weight:600;font-size:0.9rem;}
+    .nav-link:hover,.nav-link.active{color:var(--brand)!important;}
+    .btn-book{background:var(--brand);color:#fff!important;border-radius:4px;padding:7px 20px!important;font-weight:700;font-size:0.88rem;}
+    .btn-book:hover{background:var(--brand-dark)!important;}
+
+    .page-hero{background:linear-gradient(135deg,var(--brand-dark),var(--brand));padding:60px 0;color:#fff;text-align:center;}
+    .page-hero h1{font-size:clamp(1.8rem,4vw,2.6rem);}
+    .page-hero p{opacity:.8;font-size:.95rem;margin-top:8px;}
+
+    .sec-label{font-size:.73rem;letter-spacing:2px;text-transform:uppercase;color:var(--brand);font-weight:700;margin-bottom:6px;}
+    .sec-divider{width:46px;height:3px;background:var(--accent);border-radius:2px;}
+
+    .amenity-card{background:#fff;border:1px solid #e8e8e8;border-radius:10px;padding:28px 18px;text-align:center;height:100%;cursor:pointer;transition:box-shadow .2s,transform .2s;}
+    .amenity-card:hover{box-shadow:0 8px 28px rgba(44,95,138,.13);transform:translateY(-4px);}
+    .amenity-card .icon{font-size:2.2rem;color:var(--brand);margin-bottom:12px;}
+    .amenity-card h5{font-size:.93rem;margin-bottom:6px;}
+    .amenity-card p{font-size:.8rem;color:#666;line-height:1.6;margin:0;}
+    .amenity-card .more{font-size:.75rem;color:var(--brand);margin-top:10px;font-weight:700;}
+
+    /* POPUP */
+    .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:999;align-items:center;justify-content:center;padding:20px;}
+    .overlay.open{display:flex;}
+    .popup{background:#fff;border-radius:12px;padding:32px 28px;max-width:440px;width:100%;position:relative;animation:popIn .25s ease;}
+    @keyframes popIn{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+    .popup-close{position:absolute;top:12px;right:14px;background:none;border:none;font-size:1.4rem;cursor:pointer;color:#aaa;line-height:1;}
+    .popup .p-icon{font-size:2.6rem;margin-bottom:10px;}
+    .popup h2{font-size:1.25rem;margin-bottom:8px;}
+    .popup p{font-size:.9rem;color:#555;line-height:1.75;margin-bottom:14px;}
+    .popup ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:7px;}
+    .popup ul li{font-size:.87rem;color:#333;padding-left:18px;position:relative;}
+    .popup ul li::before{content:'✓';position:absolute;left:0;color:var(--brand);font-weight:700;}
+
+    footer{background:#111;color:rgba(255,255,255,.5);padding:26px 0;font-size:.85rem;}
+    footer strong{color:#fff;}
+    footer a{color:rgba(255,255,255,.5);text-decoration:none;}
+    footer a:hover{color:var(--accent);}
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Hostel &amp; Hostel</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 gap-2 mt-3 mt-lg-0">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="Amenities.html">Amenities</a></li>
+                        <li class="nav-item"><a class="nav-link" href="food_menu.html">Food Menu</a></li>
+        <li class="nav-item ms-lg-2"><a class="nav-link btn-book" href="room.html">Book a Room</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="container">
+    <h1>Our Amenities</h1>
+    <p>Tap any card to learn more about what's included in your stay.</p>
+  </div>
+</div>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-3 justify-content-center">
+      <div class="col-6 col-md-4 col-lg-3"><div class="amenity-card" onclick="openP('water')"><div class="icon"><i class="bi bi-droplet-half"></i></div><h5>Drinking Water</h5><p>Hot &amp; cold purified water 24/7 on all floors.</p><div class="more">Tap for details ↗</div></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="amenity-card" onclick="openP('maintenance')"><div class="icon"><i class="bi bi-tools"></i></div><h5>Daily Maintenance</h5><p>Staff visit daily to handle any issues quickly.</p><div class="more">Tap for details ↗</div></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="amenity-card" onclick="openP('food')"><div class="icon"><i class="bi bi-cup-hot"></i></div><h5>3 Times Hot Food</h5><p>Freshly cooked breakfast, lunch &amp; dinner daily.</p><div class="more">Tap for details ↗</div></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="amenity-card" onclick="openP('tv')"><div class="icon"><i class="bi bi-display"></i></div><h5>Cable TV</h5><p>100+ channels in the common area TV room.</p><div class="more">Tap for details ↗</div></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="amenity-card" onclick="openP('wifi')"><div class="icon"><i class="bi bi-wifi"></i></div><h5>WiFi Internet</h5><p>High-speed broadband across all rooms.</p><div class="more">Tap for details ↗</div></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="amenity-card" onclick="openP('security')"><div class="icon"><i class="bi bi-shield-check"></i></div><h5>Security Service</h5><p>Trained guards + full CCTV coverage 24/7.</p><div class="more">Tap for details ↗</div></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="amenity-card" onclick="openP('parking')"><div class="icon"><i class="bi bi-car-front"></i></div><h5>Vehicle Parking</h5><p>Secure monitored parking inside campus.</p><div class="more">Tap for details ↗</div></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="amenity-card" onclick="openP('washing')"><div class="icon"><i class="bi bi-moisture"></i></div><h5>Washing Machine</h5><p>Fully automatic machines on every floor.</p><div class="more">Tap for details ↗</div></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="amenity-card" onclick="openP('ups')"><div class="icon"><i class="bi bi-lightning-charge"></i></div><h5>UPS Power Backup</h5><p>Zero downtime — power cuts won't disrupt you.</p><div class="more">Tap for details ↗</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- POPUP -->
+<div class="overlay" id="overlay" onclick="closeP(event)">
+  <div class="popup">
+    <button class="popup-close" onclick="closeAll()">✕</button>
+    <div class="p-icon" id="pi"></div>
+    <h2 id="pt"></h2>
+    <p id="pd"></p>
+    <ul id="pl"></ul>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="row gy-2 align-items-center">
+      <div class="col-md-6">
+        <strong>Hostel &amp; Hostel</strong> · Comfort. Safety. Community.<br>
+        <span style="font-size:.78rem;">© 2026 Hostel &amp; Hostel. All rights reserved.</span>
+      </div>
+      <div class="col-md-6 d-flex flex-wrap gap-3 justify-content-md-end" style="font-size:.85rem;">
+        <a href="index.html">Home</a>
+        <a href="amenity.html">Amenities</a>
+        <a href="food_menu.html">Food Menu</a>
+        <a href="room.html">Select Room</a>
+        <a href="/cdn-cgi/l/email-protection#4a393f3a3a25383e0a2225393e2f262b242e2225393e2f2664292527"><span class="__cf_email__" data-cfemail="82f1f7f2f2edf0f6c2eaedf1f6e7eee3ece6eaedf1f6e7eeace1edef">[email&#160;protected]</span></a>
+      </di        <a href="mailto:support@hostelandhostel.com">support@hostelandhostel.com</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const data={
+  water:{icon:'🚰',title:'Drinking Water (Hot & Cold)',desc:'Purified drinking water with hot and cold dispensers available on all floors, 24 hours a day.',list:['RO purified water','Hot water for beverages','Cold chilled water','Available 24/7','Every floor']},
+  maintenance:{icon:'🔧',title:'Daily Maintenance',desc:'Our maintenance team does daily rounds and attends to any repair requests quickly.',list:['Daily staff rounds','Plumbing & electrical','Furniture repairs','Request via reception','Fast response']},
+  food:{icon:'🍛',title:'3 Times Hot Food',desc:'Freshly cooked hygienic meals served three times a day by our in-house kitchen staff.',list:['Breakfast: 7–9 AM','Lunch: 12–2 PM','Dinner: 7–9 PM','Hygienic kitchen','Varied daily menu']},
+  tv:{icon:'📺',title:'Cable TV',desc:'A large cable TV is set up in the common room with a wide selection of entertainment and news channels.',list:['100+ channels','News & sports','Regional channels','HD quality','Common hall access']},
+  wifi:{icon:'📶',title:'WiFi Internet',desc:'Fast and reliable broadband WiFi available in rooms, hallways, and all common areas.',list:['High-speed broadband','All floors covered','Streaming friendly','Secure password','24/7 uptime']},
+  security:{icon:'🔒',title:'Security Service',desc:'24/7 security guards are stationed at entry/exit points with CCTV cameras throughout.',list:['Guards 24/7','CCTV cameras','Visitor log','Gated entry','Emergency response']},
+  parking:{icon:'🚗',title:'Vehicle Parking',desc:'Dedicated parking area inside the campus for two-wheelers and four-wheelers, monitored by CCTV.',list:['Bikes & cars welcome','CCTV monitored','Gated & secure','Covered space','No extra charge']},
+  washing:{icon:'🫧',title:'Washing Machine',desc:'Fully automatic washing machines installed on every floor for easy laundry access.',list:['Fully automatic','Every floor','Easy to use','Clean laundry area','Time slots available']},
+  ups:{icon:'⚡',title:'UPS Power Backup',desc:'UPS ensures continuous electricity during power cuts so your routine is never disrupted.',list:['Instant switchover','All rooms covered','Fans, lights & charging','Generator support','Zero downtime']}
+};
+function openP(k){const d=data[k];document.getElementById('pi').textContent=d.icon;document.getElementById('pt').textContent=d.title;document.getElementById('pd').textContent=d.desc;document.getElementById('pl').innerHTML=d.list.map(i=>`<li>${i}</li>`).join('');document.getElementById('overlay').classList.add('open');}
+function closeAll(){document.getElementById('overlay').classList.remove('open');}
+function closeP(e){if(e.target===document.getElementById('overlay'))closeAll();}
+</script>
+</body>
+</html>

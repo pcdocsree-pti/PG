@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Food Menu – Hostel & Hostel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --brand:#2c5f8a;
+      --brand-dark:#1b3f5e;
+      --accent:#e8a020;
+      --light-bg:#f8f9fa;
+      --breakfast:#4a7c3f;
+      --lunch:#2c5f8a;
+      --dinner:#8a4a2c;
+    }
+    body{font-family:'Nunito',sans-serif;color:#222;background:#fff;}
+    h1,h2,h3,h4,h5{font-family:'Merriweather',serif;}
+
+    /* NAV */
+    .navbar{background:#fff;border-bottom:1px solid #e5e5e5;}
+    .navbar-brand{font-family:'Merriweather',serif;font-size:1.2rem;color:var(--brand)!important;font-weight:900;}
+    .nav-link{color:#444!important;font-weight:600;font-size:0.9rem;}
+    .nav-link:hover,.nav-link.active{color:var(--brand)!important;}
+    .btn-book{background:var(--brand);color:#fff!important;border-radius:4px;padding:7px 20px!important;font-weight:700;font-size:0.88rem;}
+    .btn-book:hover{background:var(--brand-dark)!important;}
+
+    /* PAGE HERO */
+    .page-hero{background:linear-gradient(135deg,var(--brand-dark),var(--brand));padding:56px 0 44px;color:#fff;text-align:center;}
+    .page-hero h1{font-size:clamp(1.8rem,4vw,2.6rem);}
+    .page-hero p{opacity:.8;font-size:.95rem;margin-top:8px;}
+    .updated-badge{display:inline-block;background:var(--accent);color:#fff;font-size:.75rem;padding:4px 14px;border-radius:20px;font-weight:700;letter-spacing:1px;margin-top:12px;}
+
+    /* MEAL TYPE LEGEND */
+    .legend{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin:28px 0 10px;}
+    .legend-item{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;}
+    .legend-dot{width:14px;height:14px;border-radius:3px;}
+
+    /* DAY CARDS */
+    .day-card{border-radius:12px;border:1px solid #e0e0e0;overflow:hidden;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:20px;}
+    .day-header{background:var(--brand-dark);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:10px;}
+    .day-header h3{font-size:1.05rem;margin:0;font-family:'Merriweather',serif;}
+    .day-header .day-icon{font-size:1.2rem;}
+    .meals-grid{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:none;}
+    @media(max-width:600px){.meals-grid{grid-template-columns:1fr;}}
+
+    .meal-box{padding:16px 18px;border-right:1px solid #efefef;}
+    .meal-box:last-child{border-right:none;}
+    @media(max-width:600px){.meal-box{border-right:none;border-bottom:1px solid #f0f0f0;}}
+    @media(max-width:600px){.meal-box:last-child{border-bottom:none;}}
+
+    .meal-label{font-size:.7rem;text-transform:uppercase;letter-spacing:1.5px;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+    .meal-label.breakfast{color:var(--breakfast);}
+    .meal-label.lunch{color:var(--lunch);}
+    .meal-label.dinner{color:var(--dinner);}
+    .meal-label .dot{width:8px;height:8px;border-radius:50%;}
+    .meal-label.breakfast .dot{background:var(--breakfast);}
+    .meal-label.lunch .dot{background:var(--lunch);}
+    .meal-label.dinner .dot{background:var(--dinner);}
+
+    .meal-item{font-size:.85rem;color:#333;line-height:1.65;}
+    .meal-item .highlight{color:var(--accent);font-weight:700;}
+    .meal-item .sub{font-size:.78rem;color:#888;margin-top:3px;}
+
+    /* LUNCH BOX NOTE */
+    .lunchbox-tag{display:inline-block;background:#eaf3ff;color:var(--brand);font-size:.7rem;padding:2px 8px;border-radius:10px;font-weight:700;margin-bottom:6px;}
+
+    /* INFO BOXES */
+    .info-section{background:var(--light-bg);border-radius:12px;padding:28px 24px;}
+    .info-title{font-size:.78rem;text-transform:uppercase;letter-spacing:1.5px;font-weight:800;margin-bottom:10px;}
+    .info-title.vr{color:var(--accent);}
+    .info-title.pr{color:var(--breakfast);}
+    .info-title.ml{color:var(--lunch);}
+    .info-list{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 12px;}
+    .info-list li{font-size:.83rem;color:#444;background:#fff;border:1px solid #e0e0e0;padding:3px 10px;border-radius:20px;}
+
+    .note-box{background:#fff8ed;border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 18px;margin-top:20px;}
+    .note-box p{font-size:.85rem;color:#555;margin:0;line-height:1.7;}
+    .note-box strong{color:var(--accent);}
+
+    footer{background:#111;color:rgba(255,255,255,.5);padding:26px 0;font-size:.85rem;}
+    footer strong{color:#fff;}
+    footer a{color:rgba(255,255,255,.5);text-decoration:none;}
+    footer a:hover{color:var(--accent);}
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Hostel &amp; Hostel</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 gap-2 mt-3 mt-lg-0">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="Amenities.html">Amenities</a></li>
+        <li class="nav-item"><a class="nav-link active" href="food_menu.html">Food Menu</a></li>
+        <li class="nav-item ms-lg-2"><a class="nav-link btn-book" href="room.html">Book a Room</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="container">
+    <h1>🍛 Weekly Food Menu</h1>
+    <p>South Indian cuisine — fresh, hot meals served 3 times daily</p>
+    <div class="updated-badge">Updated: Jan 2025 &nbsp;·&nbsp; South Cuisine</div>
+  </div>
+</div>
+
+<div class="container py-5">
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--breakfast);"></div> Breakfast</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--lunch);"></div> Lunch Box (V.Rice + Meals)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--dinner);"></div> Dinner</div>
+  </div>
+
+  <!-- SUNDAY -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-icon">☀️</span>
+      <h3>Sunday</h3>
+    </div>
+    <div class="meals-grid">
+      <div class="meal-box">
+        <div class="meal-label breakfast"><div class="dot"></div>Breakfast</div>
+        <div class="meal-item">
+          Plain Dosa / Dal Kichidy / Sambar Rice / Curd Rice
+          <div class="sub highlight">/ Payasam</div>
+        </div>
+      </div>
+      <div class="meal-box">
+        <div class="meal-label lunch"><div class="dot"></div>Lunch Box</div>
+        <div class="lunchbox-tag">V.Rice + Meals</div>
+        <div class="meal-item">Variety Rice</div>
+      </div>
+      <div class="meal-box">
+        <div class="meal-label dinner"><div class="dot"></div>Dinner</div>
+        <div class="meal-item">
+          Dosa (Onion / Podi / Plain)
+          <div class="sub">Sambar / Kars Chutney</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MONDAY -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-icon">🌙</span>
+      <h3>Monday</h3>
+    </div>
+    <div class="meals-grid">
+      <div class="meal-box">
+        <div class="meal-label breakfast"><div class="dot"></div>Breakfast</div>
+        <div class="meal-item">V.Pongal / Idli / Podi Idli / Sambar / Coconut Chutney</div>
+      </div>
+      <div class="meal-box">
+        <div class="meal-label lunch"><div class="dot"></div>Lunch Box</div>
+        <div class="lunchbox-tag">V.Rice + Meals</div>
+        <div class="meal-item">
+          Meals + Variety Rice
+          <div class="sub highlight">Kadalai Curry / Sambar</div>
+        </div>
+      </div>
+      <div class="meal-box">
+        <div class="meal-label dinner"><div class="dot"></div>Dinner</div>
+        <div class="meal-item">
+          Chapathi + Veg Pulao
+          <div class="sub">Veg Korma / Podina Chutney</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TUESDAY -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-icon">🌤️</span>
+      <h3>Tuesday</h3>
+    </div>
+    <div class="meals-grid">
+      <div class="meal-box">
+        <div class="meal-label breakfast"><div class="dot"></div>Breakfast</div>
+        <div class="meal-item">
+          Dosa (Onion / Podi / Plain)
+          <div class="sub">Sambar / <span class="highlight">Coconut Chutney</span></div>
+        </div>
+      </div>
+      <div class="meal-box">
+        <div class="meal-label lunch"><div class="dot"></div>Lunch Box</div>
+        <div class="lunchbox-tag">V.Rice + Meals</div>
+        <div class="meal-item">
+          Meals + Variety Rice
+          <div class="sub highlight">Puli Kulambu / Daal Tadka</div>
+        </div>
+      </div>
+      <div class="meal-box">
+        <div class="meal-label dinner"><div class="dot"></div>Dinner</div>
+        <div class="meal-item">
+          Kuska - Mushroom
+          <div class="sub">(Plain · Non Veg Korma) + Veg Korma</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEDNESDAY -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-icon">🌿</span>
+      <h3>Wednesday</h3>
+    </div>
+    <div class="meals-grid">
+      <div class="meal-box">
+        <div class="meal-label breakfast"><div class="dot"></div>Breakfast</div>
+        <div class="meal-item">V.Pongal / Idli / Masala Idli / Sambar / Coconut Chutney</div>
+      </div>
+      <div class="meal-box">
+        <div class="meal-label lunch"><div class="dot"></div>Lunch Box</div>
+        <div class="lunchbox-tag">V.Rice + Meals</div>
+        <div class="meal-item">
+          Meals + Variety Rice
+          <div class="sub highlight">Kadalai Curry / Sambar</div>
+        </div>
+      </div>
+      <div class="meal-box">
+        <div class="meal-label dinner"><div class="dot"></div>Dinner</div>
+        <div class="meal-item">
+          Idli
+          <div class="sub">(Plain · Non Veg Korma · Veg Korma) / Puri Chutney</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THURSDAY -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-icon">🌾</span>
+      <h3>Thursday</h3>
+    </div>
+    <div class="meals-grid">
+      <div class="meal-box">
+        <div class="meal-label breakfast"><div class="dot"></div>Breakfast</div>
+        <div class="meal-item">
+          Plain Sevai / Idappam / Veg Stew / Coconut Chutney
+          <div class="sub highlight">/ Coconut Payasam</div>
+        </div>
+      </div>
+      <div class="meal-box">
+        <div class="meal-label lunch"><div class="dot"></div>Lunch Box</div>
+        <div class="lunchbox-tag">V.Rice + Meals</div>
+        <div class="meal-item">
+          Meals + Variety Rice
+          <div class="sub highlight">Puli Kulambu / Sambar</div>
+        </div>
+      </div>
+      <div class="meal-box">
+        <div class="meal-label dinner"><div class="dot"></div>Dinner</div>
+        <div class="meal-item">
+          Chapathi + Veg Pulao
+          <div class="sub">Veg Stew / Tomato Chutney</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRIDAY -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-icon">🎉</span>
+      <h3>Friday</h3>
+    </div>
+    <div class="meals-grid">
+      <div class="meal-box">
+        <div class="meal-label breakfast"><div class="dot"></div>Breakfast</div>
+        <div class="meal-item">V.Pongal / Idli / Chili Idli / Sambar / Coconut Chutney</div>
+      </div>
+      <div class="meal-box">
+        <div class="meal-label lunch"><div class="dot"></div>Lunch Box</div>
+        <div class="lunchbox-tag">V.Rice + Meals</div>
+        <div class="meal-item">
+          Meals + Variety Rice
+          <div class="sub highlight">Green Murig Daal / Sambar</div>
+        </div>
+      </div>
+      <div class="meal-box">
+        <div class="meal-label dinner"><div class="dot"></div>Dinner</div>
+        <div class="meal-item">
+          Dosa (Onion / Podi / Plain)
+          <div class="sub">Sambar / Kars Chutney</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SATURDAY -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-icon">🌟</span>
+      <h3>Saturday</h3>
+    </div>
+    <div class="meals-grid">
+      <div class="meal-box">
+        <div class="meal-label breakfast"><div class="dot"></div>Breakfast</div>
+        <div class="meal-item">
+          Dosa (Onion / Podi / Plain)
+          <div class="sub">Sambar / <span class="highlight">Coconut Chutney</span></div>
+        </div>
+      </div>
+      <div class="meal-box">
+        <div class="meal-label lunch"><div class="dot"></div>Lunch Box</div>
+        <div class="lunchbox-tag">V.Rice + Meals</div>
+        <div class="meal-item">
+          Meals + Variety Rice
+          <div class="sub highlight">Puli Kulambu / Aravu Sambar</div>
+        </div>
+      </div>
+      <div class="meal-box">
+        <div class="meal-label dinner"><div class="dot"></div>Dinner</div>
+        <div class="meal-item">
+          Chapathi + Veg Pulao
+          <div class="sub">Veg Korma / Vara Neer Chutney</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO BOXES -->
+  <div class="row g-4 mt-2">
+    <div class="col-md-4">
+      <div class="info-section h-100">
+        <div class="info-title vr">🍚 Variety Rice includes</div>
+        <ul class="info-list">
+          <li>Tomato</li><li>Onion Pulao</li><li>Veg Pulao</li>
+          <li>Bisebele Bath</li><li>Rasam Rice</li><li>Daal Rice</li>
+          <li>Lemon</li><li>Seasonal</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="info-section h-100">
+        <div class="info-title pr">🥦 Poriyal includes</div>
+        <ul class="info-list">
+          <li>1. Carrot</li><li>2. Beet Root</li><li>3. Kutu</li>
+          <li>4. Aloo</li><li>5. Cabbage</li><li>6. Variety Squash</li>
+          <li>7. Seasonal</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="info-section h-100">
+        <div class="info-title ml">🍽️ Meals includes</div>
+        <ul class="info-list">
+          <li>White Rice</li><li>2 Kulambu</li><li>Rasam</li>
+          <li>Poriyal</li><li>Butter Milk</li><li>Vadakam</li><li>Pickle</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTE -->
+  <div class="note-box mt-2">
+    <p>
+      <strong>📌 Note:</strong> Vegetables and the Variety Rice on the menu are subject to vary depending on seasonal availability.<br>
+      <strong style="color:var(--brand);">Please Suggest Your Taste to Keep You Happy 😊</strong>
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="container">
+    <div class="row gy-2 align-items-center">
+      <div class="col-md-6">
+        <strong>Hostel &amp; Hostel</strong> · Comfort. Safety. Community.<br>
+        <span style="font-size:.78rem;">© 2026 Hostel &amp; Hostel. All rights reserved.</span>
+      </div>
+      <div class="col-md-6 d-flex flex-wrap gap-3 justify-content-md-end" style="font-size:.85rem;">
+        <a href="index.html">Home</a>
+        <a href="amenity.html">Amenities</a>
+        <a href="food_menu.html">Food Menu</a>
+        <a href="room.html">Select Room</a>
+        <a href="/cdn-cgi/l/email-protection#4a393f3a3a25383e0a2225393e2f262b242e2225393e2f2664292527"><span class="__cf_email__" data-cfemail="82f1f7f2f2edf0f6c2eaedf1f6e7eee3ece6eaedf1f6e7eeace1edef">[email&#160;protected]</span></a>
+      </di        <a href="mailto:support@hostelandhostel.com">support@hostelandhostel.com</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
